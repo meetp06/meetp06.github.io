@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meetkumar Patel — AI / ML Engineer</title>
+<meta name="description" content="Meetkumar Patel — AI/ML engineer building agentic systems, memory infrastructure, and applied LLMs. MS Applied Data Science, San Jose. 8+ hackathon wins." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#14263D;
+    --navy:#1F3A5F;
+    --navy-600:#2C4E78;
+    --gold:#B8893B;
+    --gold-soft:#EBDDBE;
+    --paper:#F3F5F8;
+    --surface:#FFFFFF;
+    --line:#E2E7EC;
+    --muted:#5C6B7A;
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --body:'Inter',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .mono{font-family:var(--mono);}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--navy);display:inline-flex;
+    align-items:center;gap:9px;margin:0 0 18px;
+  }
+  .eyebrow::before{
+    content:"";width:7px;height:7px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft);
+  }
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;}
+  .section{padding:84px 0;border-top:1px solid var(--line);}
+  .section h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin-bottom:8px;}
+  .section .lead{color:var(--muted);max-width:60ch;margin:0 0 40px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:50;background:rgba(243,245,248,.82);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;}
+  .brand .mark{
+    width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;
+    display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:500;
+  }
+  .nav-links{display:flex;gap:28px;align-items:center;}
+  .nav-links a{font-size:14px;color:var(--muted);transition:color .2s;}
+  .nav-links a:hover{color:var(--navy);}
+  .nav-cta{
+    font-family:var(--mono);font-size:13px;border:1px solid var(--navy);
+    color:var(--navy);padding:8px 16px;border-radius:999px;transition:.2s;
+  }
+  .nav-cta:hover{background:var(--navy);color:#fff;}
+  .menu-btn{display:none;background:none;border:0;font-family:var(--mono);font-size:13px;color:var(--navy);cursor:pointer;}
+
+  /* HERO */
+  .hero{padding:72px 0 64px;}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:48px;align-items:center;}
+  .hero h1{font-size:clamp(40px,7vw,72px);letter-spacing:-.03em;}
+  .hero h1 .accent{color:var(--navy);}
+  .role{font-family:var(--mono);font-size:15px;color:var(--navy);margin:18px 0 0;letter-spacing:.02em;}
+  .thesis{font-size:clamp(17px,2.2vw,20px);color:var(--ink);max-width:46ch;margin:22px 0 0;}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin:26px 0 0;font-size:14px;color:var(--muted);font-family:var(--mono);}
+  .meta span{display:inline-flex;align-items:center;gap:7px;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  .open{color:#1c7d4d;}
+  .open .dot{background:#1c7d4d;}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;
+    padding:11px 20px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);transition:.2s;
+  }
+  .btn svg{width:16px;height:16px;}
+  .btn:hover{border-color:var(--navy);transform:translateY(-1px);}
+  .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .btn.primary:hover{background:var(--ink);}
+
+  .hero-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:22px;position:relative;overflow:hidden;
+  }
+  .hero-card .glabel{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  .graph{width:100%;height:208px;display:block;margin:6px 0 4px;}
+  .node-pulse{animation:pulse 3.2s ease-in-out infinite;transform-origin:center;}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+  .hero-card .cap{font-size:13px;color:var(--muted);}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);}
+  .stat{padding:24px 22px;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:0;}
+  .stat .n{font-family:var(--display);font-size:34px;font-weight:600;color:var(--navy);letter-spacing:-.02em;}
+  .stat .l{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-top:4px;}
+
+  /* ABOUT */
+  .about p{font-size:18px;max-width:68ch;color:var(--ink);}
+  .about p + p{margin-top:16px;}
+
+  /* PROJECTS */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:24px;display:flex;flex-direction:column;gap:12px;transition:.2s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:#cfd8e0;box-shadow:0 14px 30px -22px rgba(20,38,61,.5);}
+  .card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+  .card h3{font-size:21px;letter-spacing:-.01em;}
+  .badge{
+    font-family:var(--mono);font-size:11px;letter-spacing:.04em;white-space:nowrap;
+    color:#7a5a1c;background:var(--gold-soft);border:1px solid #dcc587;
+    padding:4px 10px;border-radius:999px;
+  }
+  .card p{margin:0;color:var(--muted);font-size:15px;flex:1;}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;}
+  .tag{font-family:var(--mono);font-size:11.5px;color:var(--navy-600);background:#eef2f6;border:1px solid #e1e8ee;padding:3px 9px;border-radius:6px;}
+  .card .link{font-family:var(--mono);font-size:13px;color:var(--navy);display:inline-flex;gap:6px;align-items:center;}
+  .card .link:hover{color:var(--gold);}
+
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;}
+  .mini{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:18px;transition:.2s;}
+  .mini:hover{border-color:#cfd8e0;transform:translateY(-2px);}
+  .mini h4{font-family:var(--display);font-weight:600;font-size:16px;margin:0 0 4px;}
+  .mini .m-badge{font-family:var(--mono);font-size:11px;color:var(--gold);display:block;margin-bottom:6px;}
+  .mini p{margin:0;font-size:13.5px;color:var(--muted);}
+
+  /* TIMELINE */
+  .row{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line);}
+  .row:first-of-type{border-top:0;}
+  .row .when{font-family:var(--mono);font-size:13px;color:var(--muted);}
+  .row h3{font-size:19px;}
+  .row .org{color:var(--navy);font-weight:500;}
+  .row ul{margin:12px 0 0;padding-left:18px;color:var(--ink);}
+  .row li{margin:6px 0;}
+  .row .tags{margin-top:14px;}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:18px 36px;}
+  .skillgroup .gname{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:12px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-size:13.5px;padding:6px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);}
+
+  /* EDU */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+  /* CONTACT */
+  .contact{background:var(--ink);color:#fff;border-radius:22px;padding:56px 44px;text-align:center;}
+  .contact h2{color:#fff;font-size:clamp(28px,4.5vw,44px);letter-spacing:-.02em;}
+  .contact p{color:#aebccb;max-width:48ch;margin:14px auto 28px;}
+  .contact .cta-row{justify-content:center;}
+  .contact .btn{background:transparent;color:#fff;border-color:#3a516e;}
+  .contact .btn:hover{border-color:#fff;}
+  .contact .btn.primary{background:var(--gold);color:#241a07;border-color:var(--gold);}
+  .contact .btn.primary:hover{background:#caa052;}
+
+  footer{padding:34px 0 48px;color:var(--muted);font-size:13px;font-family:var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-card{order:-1;}
+    .grid2{grid-template-columns:1fr;}
+    .more-grid{grid-template-columns:1fr 1fr;}
+    .skills{grid-template-columns:1fr;}
+    .edu-grid{grid-template-columns:1fr;}
+    .row{grid-template-columns:1fr;gap:8px;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .stat:nth-child(2){border-right:0;}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line);}
+    .nav-links{display:none;}
+    .menu-btn{display:block;}
+  }
+  @media (max-width:480px){
+    .more-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .node-pulse{animation:none;}
+    .card:hover,.mini:hover,.btn:hover{transform:none;}
+  }
+  :focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:4px;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="mark">MP</span> Meetkumar Patel</a>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a class="nav-cta" href="mailto:meetmp108@gmail.com">Get in touch</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Jump to contact" onclick="location.href='mailto:meetmp108@gmail.com'">email ↗</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">AI / ML Engineer · Agentic Systems</p>
+        <h1>Meetkumar<br><span class="accent">Patel</span></h1>
+        <p class="role">// I build AI agents that remember, reason, and ship.</p>
+        <p class="thesis">Multi-agent systems, memory and retrieval infrastructure, and applied LLMs — taken from hackathon stage to real users.</p>
+        <div class="meta">
+          <span><i class="dot"></i> San Jose, CA</span>
+          <span class="open"><i class="dot"></i> Open to roles · F-1 OPT</span>
+          <span><i class="dot"></i> MS, May 2026</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:meetmp108@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email me
+          </a>
+          <a class="btn" href="https://linkedin.com/in/meetpatel06" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/meetp06" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://huggingface.co/Meet0006" target="_blank" rel="noopener">Hugging Face</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <span class="glabel">agent · memory · retrieval</span>
+        <svg class="graph" viewBox="0 0 320 210" role="img" aria-label="Decorative node graph of connected agents and memory">
+          <g stroke="#C7D2DC" stroke-width="1.4">
+            <line x1="60" y1="50" x2="160" y2="40"/>
+            <line x1="160" y1="40" x2="255" y2="70"/>
+            <line x1="60" y1="50" x2="110" y2="135"/>
+            <line x1="110" y1="135" x2="160" y2="40"/>
+            <line x1="110" y1="135" x2="205" y2="160"/>
+            <line x1="205" y1="160" x2="255" y2="70"/>
+            <line x1="160" y1="40" x2="205" y2="160"/>
+            <line x1="255" y1="70" x2="275" y2="150"/>
+            <line x1="205" y1="160" x2="275" y2="150"/>
+          </g>
+          <g>
+            <circle cx="60" cy="50" r="9" fill="#1F3A5F"/>
+            <circle cx="160" cy="40" r="13" fill="#1F3A5F"/>
+            <circle class="node-pulse" cx="255" cy="70" r="10" fill="#B8893B"/>
+            <circle cx="110" cy="135" r="10" fill="#2C4E78"/>
+            <circle class="node-pulse" cx="205" cy="160" r="12" fill="#B8893B"/>
+            <circle cx="275" cy="150" r="7" fill="#2C4E78"/>
+          </g>
+        </svg>
+        <p class="cap">Currently: building <strong>Pioneer</strong>, a multi-tenant company-brain serving memory to people and AI agents — in the hands of 5 early customers.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="wrap" style="padding-bottom:8px;">
+    <div class="stats reveal">
+      <div class="stat"><div class="n">8+</div><div class="l">Hackathon wins</div></div>
+      <div class="stat"><div class="n">15+</div><div class="l">Projects shipped</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">Models on Hugging Face</div></div>
+      <div class="stat"><div class="n">460K</div><div class="l">Students reached (AI training)</div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="wrap">
+      <p class="eyebrow reveal">About</p>
+      <div class="reveal">
+        <p>I'm an AI/ML engineer focused on agentic systems: multi-agent orchestration, memory and retrieval infrastructure, evaluation, and getting LLMs to behave reliably in production. I just finished my M.S. in Applied Data Science at San Jose State, and I've spent the last two years building, from production LLM systems at a startup to a long list of hackathon projects that actually ship.</p>
+        <p>I like the full arc: training and fine-tuning the model, building the system around it, and putting it in front of real users. Along the way I've taught hundreds of students to use AI through the OpenAI campus program, because the work isn't done until someone else can run it too.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED WORK -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <p class="eyebrow reveal">Selected work</p>
+      <h2 class="reveal">Things I've built and shipped</h2>
+      <p class="lead reveal">A mix of a startup, award-winning hackathon builds, and research projects. Award badges are real placements.</p>
+
+      <div class="grid2">
+        <article class="card reveal">
+          <div class="top"><h3>Pioneer</h3><span class="badge">5 early customers</span></div>
+          <p>A multi-tenant company-brain that ingests a team's tools into a shared memory store and serves it back to people and AI agents, with Notion OAuth ingestion, streaming RAG chat, per-principal access control, and an MCP server for external agents.</p>
+          <div class="tags"><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Qdrant</span><span class="tag">Redis</span><span class="tag">MCP</span></div>
+          <a class="link" href="https://github.com/meetp06" target="_blank" rel="noopener">View →</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="top"><h3>PrismGraph</h3><span class="badge">1st place · HackwithBay 2.0</span></div>
+          <p>An NLP pipeline that parses research PDFs, extracts entities and citations into a Neo4j knowledge graph, and answers questions with graph-aware retrieval grounded in evidence across many papers.</p>
+          <div class="tags"><span class="tag">Neo4j</span><span class="tag">AWS Bedrock</span><span class="tag">Graph RAG</span><span class="tag">Python</span></div>
+          <a class="link" href="https://github.com/meetp06" target="_blank" rel="noopener">View →</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="top"><h3>Care AI</h3><span class="badge">2nd place · RSAC 2026</span></div>
+          <p>A 6-agent medical-navigation assistant that turns spoken symptoms into structured guidance and matched specialists in under a minute, with an independent verifier that reviews every output for unsafe answers before it reaches a user.</p>
+          <div class="tags"><span class="tag">Multi-agent</span><span class="tag">AWS Bedrock</span><span class="tag">Aerospike</span><span class="tag">Speech-to-text</span></div>
+          <a class="link" href="https://github.com/meetp06/careguideai" target="_blank" rel="noopener">View →</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="top"><h3>AdLabs</h3><span class="badge">$25K prize · Adsystems 2026</span></div>
+          <p>A multi-agent system for ad creative and strategy, built on Gemini 2.0, that took the top prize at the Adsystems hackathon.</p>
+          <div class="tags"><span class="tag">Gemini 2.0</span><span class="tag">Multi-agent</span><span class="tag">LLM orchestration</span></div>
+          <a class="link" href="https://github.com/meetp06" target="_blank" rel="noopener">View →</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="top"><h3>City311</h3><span class="badge">YC Voice Agents Hackathon</span></div>
+          <p>A 24/7 voice agent that answers a city's 311 line, files real service tickets, and routes life-safety calls to 911 — with a real-time React + FastAPI operator dashboard over server-sent events, deployed on a live phone number.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">SSE</span><span class="tag">Pipecat</span><span class="tag">Twilio</span></div>
+          <a class="link" href="https://github.com/meetp06" target="_blank" rel="noopener">View →</a>
+        </article>
+
+        <article class="card reveal">
+          <div class="top"><h3>Atlas</h3><span class="badge">M.S. capstone</span></div>
+          <p>A production-style customer-support agent on a checkpointed, idempotent pipeline that indexes a 1.4M-row catalog into Qdrant, with native LLM tool-calling over live PostgreSQL and sentiment-driven escalation.</p>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Qdrant</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">RAG</span></div>
+          <a class="link" href="https://github.com/meetp06" target="_blank" rel="noopener">View →</a>
+        </article>
+      </div>
+
+      <p class="eyebrow reveal" style="margin-top:54px;">More work</p>
+      <div class="more-grid">
+        <div class="mini reveal"><h4>Fine-tuned On-Device LLMs</h4><span class="m-badge">2 models on Hugging Face</span><p>Llama 3.2 3B enterprise router and a Llama 3 8B support model, fine-tuned and 4-bit quantized for efficient serving.</p></div>
+        <div class="mini reveal"><h4>Brain-to-Text '25</h4><span class="m-badge">Top 50 · Kaggle</span><p>PyTorch decoder mapping 512-feature neural signals to text, tuned against word error rate.</p></div>
+        <div class="mini reveal"><h4>AI Security Copilot</h4><span class="m-badge">AWS × Anthropic × Datadog</span><p>Security investigation agent on Claude 3.5 with a Neo4j graph and a Next.js front end.</p></div>
+        <div class="mini reveal"><h4>CareNest</h4><span class="m-badge">Terra API prize · TreeHacks 2025</span><p>Health companion built with ElevenLabs, Terra, and LumaLabs.</p></div>
+        <div class="mini reveal"><h4>LaunchPilot AI</h4><p>7-agent web workspace that turns raw product ideas into launch-ready assets, with teams and RBAC via Stack Auth.</p></div>
+        <div class="mini reveal"><h4>Auto AI</h4><span class="m-badge">2nd place · Ara (YC) Hackathon</span><p>Agent that drafts meeting prep in Notion from Gmail context.</p></div>
+        <div class="mini reveal"><h4>LLM From Scratch</h4><p>GPT-style transformer built in PyTorch: pretraining, SFT, LoRA, and DPO, end to end.</p></div>
+        <div class="mini reveal"><h4>Super-Resolution on NPU</h4><p>ONNX model quantized and deployed to an NPU, benchmarked on latency and PSNR.</p></div>
+        <div class="mini reveal"><h4>FinSight AI</h4><p>Vision-based extraction of covenant terms from financial PDFs with real-time breach detection.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <p class="eyebrow reveal">Experience</p>
+      <h2 class="reveal">Where I've worked</h2>
+      <div style="margin-top:30px;">
+        <div class="row reveal">
+          <div class="when">Aug 2023 — Jul 2024<br>Remote</div>
+          <div>
+            <h3>AI Engineer · <span class="org">Devnovate</span></h3>
+            <ul>
+              <li>Built and shipped production LLM systems end to end, including a retrieval-augmented assistant serving 5K+ requests a day.</li>
+              <li>Tracked quality with a RAGAS evaluation harness and automated checks, holding model-serving uptime at 99.9% across environments.</li>
+              <li>Optimized data pipelines and PostgreSQL access patterns to cut feature-fetch latency by roughly 60% on large datasets.</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">RAG</span><span class="tag">PostgreSQL</span><span class="tag">PyTest</span></div>
+          </div>
+        </div>
+        <div class="row reveal">
+          <div class="when">Feb 2023 — Jul 2023</div>
+          <div>
+            <h3>Software Engineer Intern · <span class="org">Simform Solutions</span></h3>
+            <ul>
+              <li>Built data-driven features and internal dashboards in Python, SQL, and React for a small product team.</li>
+              <li>Cleaned and validated data from third-party APIs and wrote tests around each transform to keep reported metrics accurate.</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">React</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="section" id="leadership">
+    <div class="wrap">
+      <p class="eyebrow reveal">Leadership &amp; AI enablement</p>
+      <h2 class="reveal">Teaching people to build with AI</h2>
+      <div style="margin-top:30px;">
+        <div class="row reveal">
+          <div class="when">Aug 2025 — May 2026</div>
+          <div>
+            <h3>ChatGPT Ambassador · <span class="org">OpenAI &amp; California State University</span></h3>
+            <ul>
+              <li>Ran hands-on AI workshops across a 23-campus, 460K-student system, teaching students and staff to use AI in their real work.</li>
+              <li>Became the go-to person for AI questions, translating technical capability into plain language for mixed audiences.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row reveal">
+          <div class="when">Jan 2026 — May 2026</div>
+          <div>
+            <h3>Computer Lab Assistant &amp; Student Advisory Board · <span class="org">San Jose State University</span></h3>
+            <ul>
+              <li>Supported students one on one and represented the student voice on the Applied Data Science Advisory Board.</li>
+              <li>Also served as a Teaching Assistant for Robotics and Solar Engineering, and contribute to the open-source RocketRide project.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <p class="eyebrow reveal">Skills</p>
+      <h2 class="reveal">Tools I work with</h2>
+      <div class="skills reveal" style="margin-top:34px;">
+        <div class="skillgroup">
+          <div class="gname">Languages</div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">Java</span></div>
+        </div>
+        <div class="skillgroup">
+          <div class="gname">AI &amp; ML</div>
+          <div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Hugging Face</span><span class="chip">Fine-tuning (LoRA / PEFT)</span><span class="chip">DPO</span><span class="chip">Quantization</span><span class="chip">RAG</span></div>
+        </div>
+        <div class="skillgroup">
+          <div class="gname">Agents &amp; memory</div>
+          <div class="chips"><span class="chip">Multi-agent orchestration</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">MCP</span><span class="chip">Tool-use</span><span class="chip">Vector retrieval</span><span class="chip">Eval harnesses (RAGAS)</span></div>
+        </div>
+        <div class="skillgroup">
+          <div class="gname">Data &amp; vectors</div>
+          <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Qdrant</span><span class="chip">Pinecone</span><span class="chip">Neo4j</span><span class="chip">Redis</span><span class="chip">Snowflake</span></div>
+        </div>
+        <div class="skillgroup">
+          <div class="gname">Web &amp; backend</div>
+          <div class="chips"><span class="chip">FastAPI</span><span class="chip">Node.js</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">REST APIs</span><span class="chip">OAuth / RBAC</span></div>
+        </div>
+        <div class="skillgroup">
+          <div class="gname">Cloud &amp; MLOps</div>
+          <div class="chips"><span class="chip">AWS (Bedrock, S3, Lambda)</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">CI/CD</span><span class="chip">ONNX / NPU</span><span class="chip">Claude Code</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="wrap">
+      <p class="eyebrow reveal">Education &amp; research</p>
+      <h2 class="reveal">Background</h2>
+      <div class="edu-grid reveal" style="margin-top:30px;">
+        <div class="card">
+          <div class="top"><h3>M.S. Applied Data Science</h3></div>
+          <p>San Jose State University · Aug 2024 — May 2026<br>Coursework: Machine Learning, Deep Learning, Generative Models, NLP, Computer Vision, Distributed Systems.</p>
+        </div>
+        <div class="card">
+          <div class="top"><h3>B.E. Information Technology</h3></div>
+          <p>Gujarat Technological University · Aug 2019 — May 2023</p>
+        </div>
+      </div>
+      <p class="reveal" style="margin-top:22px;color:var(--muted);font-family:var(--mono);font-size:13.5px;">Research: LLM inference-latency optimization · Visual Speech Recognition (vision + speech)</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2>Let's talk.</h2>
+        <p>I'm looking for AI/ML, applied-AI, and forward-deployed engineering roles. The fastest way to reach me is email.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:meetmp108@gmail.com">meetmp108@gmail.com</a>
+          <a class="btn" href="tel:+14086394687">+1 408-639-4687</a>
+          <a class="btn" href="https://linkedin.com/in/meetpatel06" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/meetp06" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://huggingface.co/Meet0006" target="_blank" rel="noopener">Hugging Face</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Meetkumar Patel</span>
+  <span>San Jose, CA · Built from scratch</span>
+</footer>
+
+<script>
+  // Scroll reveal (respects reduced motion via CSS)
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  } else {
+    els.forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
